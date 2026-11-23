@@ -1,0 +1,89 @@
+---
+title: Writing guide
+description: Headings, code blocks, notes and tabs you can use in a page.
+updated: 2026-11-18
+---
+
+## Headings and text
+
+Use `##` for sections and `###` for subsections. The page title comes from the header, so do not add a `#` heading.
+
+```md
+## A section
+
+Some **bold**, some *italic* and a [link](https://kernel.org).
+
+- a list
+- of things
+```
+
+## Code blocks
+
+Put the language after the three backticks and the block gets colours automatically. Bash, Python, C, Rust, JavaScript, JSON, YAML and hundreds of others work.
+
+````md
+```bash title="deploy.sh"
+echo "hello"
+```
+````
+
+The optional `title` shows a file name above the block. Every block has a copy button.
+
+### Highlight or mark changes
+
+Add a marker in a comment at the end of the line.
+
+```bash
+echo "this line stands out" # [!code highlight]
+echo "removed line" # [!code --]
+echo "added line" # [!code ++]
+```
+
+## Notes
+
+Both file types support notes written as quotes:
+
+````md
+> [!NOTE]
+> Extra information.
+
+> [!TIP]
+> A helpful shortcut.
+
+> [!WARNING]
+> Something that can go wrong.
+````
+
+> [!NOTE]
+> Types are NOTE, TIP, IMPORTANT, WARNING and CAUTION.
+
+## Tabs for different distros
+
+Tabs need the `.mdx` file extension instead of `.md`. Everything else stays the same.
+
+````mdx
+<Tabs items="apt, dnf">
+  <Tab>
+    ```bash
+    sudo apt install git
+    ```
+  </Tab>
+  <Tab>
+    ```bash
+    sudo dnf install git
+    ```
+  </Tab>
+</Tabs>
+````
+
+<Callout type="important">
+  In `.mdx` files the characters `{` and `<` outside code have special meaning. If a page fails to build, check for those or switch the file to `.md`.
+</Callout>
+
+## Tables
+
+```md
+| Command | Meaning |
+| --- | --- |
+| `ls` | list files |
+```
