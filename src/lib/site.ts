@@ -1,5 +1,5 @@
-import homeConfig from "@/config/home.json";
-import siteConfig from "@/config/site.json";
+import homeConfig from "@/config/home";
+import siteConfig from "@/config/site";
 
 export interface Site {
   name: string;
@@ -27,5 +27,5 @@ export interface Home {
   articlesCount: number;
 }
 
-export const getSite = () => siteConfig as Site;
-export const getHome = () => homeConfig as Home;
+export const getSite = (): Site => siteConfig;
+export const getHome = (): Home => homeConfig;

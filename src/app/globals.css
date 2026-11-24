@@ -670,10 +670,12 @@ kbd {
   color: inherit;
 }
 
-.prose h2 a:hover::after,
-.prose h3 a:hover::after {
+.prose h2 a:hover::before,
+.prose h3 a:hover::before {
   content: " #";
   color: var(--muted);
+  position: absolute ;
+  translate: calc(-100% - 4px) ;
 }
 
 .prose p a,
