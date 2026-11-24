@@ -4,7 +4,7 @@ description: Add a page or an article without touching any code.
 order: 4
 ---
 
-Every page on this site is a plain text file. If you can write an email, you can add a page.
+Every page on this site is a plain text file in the `content` folder. If you can write an email, you can add a page.
 
 There are two ways to do it, pick whichever feels easier.
 
@@ -39,4 +39,4 @@ Write here. Use blank lines between paragraphs.
 Another paragraph.
 ```
 
-Only `title` is required. Continue with the [writing guide](/docs/contributing/writing-guide) for formatting and code blocks.
+Only `title` is required. Continue with [where files go](/docs/contributing/where-files-go) and the [writing guide](/docs/contributing/writing-guide).

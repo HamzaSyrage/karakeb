@@ -1,31 +1,27 @@
-import { findEntry, getArticle, getArticles, getEntries, getSite } from "@/lib/content";
+import { findEntry, getEntries, getSection } from "@/lib/content";
 import { renderOg } from "@/lib/og";
+import { getSite } from "@/lib/site";
 
 type Context = { params: Promise<{ path: string[] }> };
 
 export const dynamicParams = false;
 
 export const generateStaticParams = () => [
-  { path: ["site"] },
-  ...getEntries().map((entry) => ({ path: ["docs", ...entry.page.slug] })),
-  ...getArticles().map((article) => ({ path: ["articles", article.slug] })),
+  { path: ["index"] },
+  ...getEntries().map((entry) => ({ path: entry.page.slug })),
 ];
 
 export async function GET(_: Request, { params }: Context) {
   const { path } = await params;
-  const [kind, ...rest] = path;
   const site = getSite();
   const brand = site.url.replace(/^https?:\/\//, "");
+  const entry = path[0] === "index" ? undefined : findEntry(path);
 
-  if (kind === "docs") {
-    const entry = findEntry(rest);
-    if (entry) return renderOg({ title: entry.page.title, kicker: site.labels.docs, brand });
+  if (!entry) {
+    return renderOg({ title: site.tagline, kicker: `> ${site.name.toLowerCase()}`, brand });
   }
 
-  if (kind === "articles") {
-    const article = getArticle(rest[0]);
-    if (article) return renderOg({ title: article.title, kicker: site.labels.articles, brand });
-  }
-
-  return renderOg({ title: site.tagline, kicker: `> ${site.name.toLowerCase()}`, brand });
+  const section = getSection(path);
+  const kicker = path.length > 1 ? section?.page.title : site.name;
+  return renderOg({ title: entry.page.title, kicker, brand });
 }

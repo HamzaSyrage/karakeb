@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getSite } from "@/lib/content";
+import { getSite } from "@/lib/site";
 import { websiteSchema } from "@/lib/seo";
 import "./globals.css";
 

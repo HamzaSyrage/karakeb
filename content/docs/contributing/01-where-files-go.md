@@ -1,49 +1,58 @@
 ---
 title: Where files go
-description: How folders, file names and the menu are connected.
+description: The folder you put a file in is the address it gets on the site.
+updated: 2026-11-24
 ---
 
-The folders under `content/docs` are the menu. Nothing needs to be registered anywhere.
+The `content` folder holds only `.md` and `.mdx` files. Its structure is the structure of the site, and nothing needs to be registered anywhere.
 
 ```text
 content/
+  about.md
   docs/
-    getting-started/
-      index.md
-      01-choosing-a-distro.md
+    index.md
+    linux/
+      thing.md
     bash/
-      index.md
       01-variables-and-quoting.md
   articles/
+    index.md
     2026-11-20-my-first-article.md
-  pages/
-    about.md
 ```
+
+| File | Address |
+| --- | --- |
+| `content/about.md` | `/about` |
+| `content/docs/linux/thing.md` | `/docs/linux/thing` |
+| `content/docs/bash/01-variables-and-quoting.md` | `/docs/bash/variables-and-quoting` |
+| `content/articles/2026-11-20-my-first-article.md` | `/articles/my-first-article` |
 
 ## Rules
 
-- A **folder** becomes a section in the menu
-- A **file** becomes a page. The file name becomes the address, so `01-variables-and-quoting.md` lives at `/docs/bash/variables-and-quoting`
-- `index.md` is the introduction of a section
+- A **folder** becomes a section with its own menu. Folders can be nested as deep as you like
+- A **file** becomes a page, and its name becomes the address
+- `index.md` is the introduction of a folder. Its title and description name the section
 - A number at the start of a name sets the order and is hidden from the address
+- A date at the start, like `2026-11-20-`, sets the date. Folders with dated pages show a list, newest first
 - Lowercase letters, numbers and dashes only. No spaces
-- Files starting with `_` are ignored, handy for drafts
+- Names starting with `_` are ignored, handy for drafts
 
-## Naming a section
+## Optional header fields
 
-Give a folder a nicer title and description with an `index.md`, or with a small `meta.json` next to it:
-
-```json title="meta.json"
-{
-  "title": "Bash",
-  "description": "The shell most Linux systems ship with.",
-  "order": 2
-}
-```
+| Field | Use |
+| --- | --- |
+| `title` | Page title. Required unless the file starts with a `#` heading |
+| `description` | One sentence shown under the title and in search results |
+| `order` | A number to place the page in the menu |
+| `date` | Publish date, like `2026-11-20`. Also set by the file name |
+| `updated` | Date of the last update |
+| `author` | Name shown on dated pages |
+| `tags` | Words such as `bash, beginners` |
+| `draft` | Set to `true` to hide the page from the live site |
 
 ## Images
 
-Put the image in `public/images` and use it like this:
+Put the image in the `public/images` folder and use it like this:
 
 ```md
 ![The terminal showing ls output](/images/terminal-ls.png)
@@ -51,7 +60,6 @@ Put the image in `public/images` and use it like this:
 
 Always describe the image in the brackets. Screen readers and search engines use it.
 
-## Articles and pages
+## Menu, home page and site name
 
-- `articles/` files need a date. Start the name with it, like `2026-11-20-my-article.md`, or add `date: 2026-11-20` in the header
-- `pages/` files like `about.md` are available at `/about`. Add them to the menu in `content/site.json`
+These are settings, not content, so they live in `src/config`: `site.json` for the name, top menu and footer, and `home.json` for the home page. A new top-level folder appears on the home page by itself. Add it to the top menu in `site.json`.

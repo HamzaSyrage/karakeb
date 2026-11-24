@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getSite } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
 export default function NotFound() {
   const { labels } = getSite();

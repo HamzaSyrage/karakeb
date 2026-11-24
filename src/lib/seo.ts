@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSite } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
 interface MetaInput {
   title?: string;
@@ -29,7 +29,13 @@ export const pageMeta = ({
     title,
     description: text,
     keywords: tags,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: {
+        "text/markdown": path === "/" ? "/index.md" : `${path}.md`,
+        "application/rss+xml": "/feed.xml",
+      },
+    },
     openGraph: {
       type,
       url: path,

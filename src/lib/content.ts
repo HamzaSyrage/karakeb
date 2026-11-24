@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
+import { getSite } from "@/lib/site";
 
 const root = path.join(process.cwd(), "content");
-const extensions = [".md", ".mdx"];
 
 export type Format = "md" | "mdx";
 
@@ -18,7 +18,11 @@ export interface Doc {
   href: string;
   title: string;
   description: string;
+  date?: string;
   updated?: string;
+  author?: string;
+  tags: string[];
+  minutes: number;
   file?: string;
   format: Format;
   body: string;
@@ -32,58 +36,6 @@ export interface Entry {
 
 export interface NavItem extends Link {
   items?: NavItem[];
-}
-
-export interface Article {
-  slug: string;
-  href: string;
-  title: string;
-  description: string;
-  date: string;
-  updated?: string;
-  author?: string;
-  tags: string[];
-  minutes: number;
-  file: string;
-  format: Format;
-  body: string;
-}
-
-export interface Page {
-  slug: string;
-  href: string;
-  title: string;
-  description: string;
-  updated?: string;
-  file: string;
-  format: Format;
-  body: string;
-}
-
-export interface Site {
-  name: string;
-  tagline: string;
-  description: string;
-  url: string;
-  lang: string;
-  dir: "ltr" | "rtl";
-  locale: string;
-  keywords: string[];
-  nav: { label: string; href: string }[];
-  footer: { text: string; links: { label: string; href: string }[] };
-  repo?: { url: string; branch: string };
-  labels: Record<string, string>;
-}
-
-export interface Home {
-  eyebrow?: string;
-  title: string;
-  subtitle: string;
-  command?: string;
-  actions: { label: string; href: string; primary?: boolean }[];
-  docsHeading: string;
-  articlesHeading: string;
-  articlesCount: number;
 }
 
 interface Source {
@@ -107,23 +59,16 @@ const titleize = (value: string) =>
 
 const parseName = (name: string) => {
   const base = name.replace(/\.mdx?$/, "");
-  const match = base.match(/^(\d+)-(.+)$/);
-  return match
-    ? { slug: match[2], order: Number(match[1]) }
-    : { slug: base, order: 1000 };
+  const dated = base.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
+  if (dated) return { slug: dated[2], order: 1000, date: dated[1] };
+  const ordered = base.match(/^(\d+)-(.+)$/);
+  if (ordered) return { slug: ordered[2], order: Number(ordered[1]), date: undefined };
+  return { slug: base, order: 1000, date: undefined };
 };
 
-const isContent = (name: string) => extensions.includes(path.extname(name));
+const isContent = (name: string) => /\.mdx?$/.test(name);
 const isHidden = (name: string) => name.startsWith("_") || name.startsWith(".");
-
-const readJson = <T>(file: string): T => {
-  const full = path.join(root, file);
-  try {
-    return JSON.parse(fs.readFileSync(full, "utf8")) as T;
-  } catch (error) {
-    throw new Error(`content/${file} could not be read: ${(error as Error).message}`);
-  }
-};
+const isIndex = (name: string) => /^index\.mdx?$/.test(name);
 
 const readSource = (absolute: string, fallbackTitle: string): Source => {
   const file = path.relative(root, absolute).split(path.sep).join("/");
@@ -146,25 +91,51 @@ const readSource = (absolute: string, fallbackTitle: string): Source => {
   };
 };
 
-const toDoc = (source: Source, slug: string[]): Doc => ({
+const readingMinutes = (body: string) =>
+  Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+
+const readTags = (value: unknown) => {
+  if (Array.isArray(value)) return value.map(String);
+  if (typeof value === "string") {
+    return value.split(",").map((tag) => tag.trim()).filter(Boolean);
+  }
+  return [];
+};
+
+const toDoc = (source: Source, slug: string[], fileDate?: string): Doc => ({
   slug,
-  href: `/docs/${slug.join("/")}`,
+  href: `/${slug.join("/")}`,
   title: source.title,
   description: text(source.data.description) ?? "",
+  date: day(source.data.date) ?? fileDate,
   updated: day(source.data.updated),
+  author: text(source.data.author),
+  tags: readTags(source.data.tags),
+  minutes: readingMinutes(source.body),
   file: source.file,
   format: source.format,
   body: source.body,
 });
 
-const byOrder = (a: Entry, b: Entry) =>
+const isDraft = (source: Source) =>
+  source.data.draft === true && process.env.NODE_ENV === "production";
+
+const compare = (a: Entry, b: Entry) =>
   a.order - b.order || a.page.title.localeCompare(b.page.title);
 
-const readDoc = (absolute: string, parent: string[], fileName: string): Entry => {
-  const { slug, order } = parseName(fileName);
+const sortEntries = (entries: Entry[]) =>
+  entries.some((entry) => entry.page.date)
+    ? entries.sort(
+        (a, b) => (b.page.date ?? "").localeCompare(a.page.date ?? "") || compare(a, b),
+      )
+    : entries.sort(compare);
+
+const readDoc = (absolute: string, parent: string[], fileName: string): Entry | null => {
+  const { slug, order, date } = parseName(fileName);
   const source = readSource(absolute, titleize(slug));
+  if (isDraft(source)) return null;
   return {
-    page: toDoc(source, [...parent, slug]),
+    page: toDoc(source, [...parent, slug], date),
     order: typeof source.data.order === "number" ? source.data.order : order,
   };
 };
@@ -172,71 +143,64 @@ const readDoc = (absolute: string, parent: string[], fileName: string): Entry =>
 const readSection = (absolute: string, parent: string[], folder: string): Entry => {
   const { slug: name, order } = parseName(folder);
   const slug = [...parent, name];
-  const metaFile = path.join(absolute, "meta.json");
-  const meta = fs.existsSync(metaFile)
-    ? (JSON.parse(fs.readFileSync(metaFile, "utf8")) as Record<string, unknown>)
-    : {};
-  const indexName = fs.readdirSync(absolute).find((name) => /^index\.mdx?$/.test(name));
-  const indexFile = indexName ? path.join(absolute, indexName) : undefined;
-  const index = indexFile ? readSource(indexFile, titleize(name)) : undefined;
-  const base: Doc = index
+  const indexName = fs.readdirSync(absolute).find(isIndex);
+  const index = indexName ? readSource(path.join(absolute, indexName), titleize(name)) : undefined;
+  const page: Doc = index
     ? toDoc(index, slug)
     : {
         slug,
-        href: `/docs/${slug.join("/")}`,
+        href: `/${slug.join("/")}`,
         title: titleize(name),
         description: "",
+        tags: [],
+        minutes: 1,
         format: "md",
         body: "",
       };
-  const orderFrom = [meta.order, index?.data.order].find((value) => typeof value === "number");
   return {
-    page: {
-      ...base,
-      title: text(meta.title) ?? base.title,
-      description: text(meta.description) ?? base.description,
-    },
-    order: typeof orderFrom === "number" ? orderFrom : order,
+    page,
+    order: typeof index?.data.order === "number" ? index.data.order : order,
     items: walk(absolute, slug),
   };
 };
 
 const walk = (dir: string, slug: string[]): Entry[] => {
-  if (!fs.existsSync(dir)) return [];
   const entries: Entry[] = [];
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
     if (isHidden(item.name)) continue;
+    const absolute = path.join(dir, item.name);
     if (item.isDirectory()) {
-      entries.push(readSection(path.join(dir, item.name), slug, item.name));
-    } else if (isContent(item.name) && parseName(item.name).slug !== "index") {
-      entries.push(readDoc(path.join(dir, item.name), slug, item.name));
+      entries.push(readSection(absolute, slug, item.name));
+    } else if (isContent(item.name) && !isIndex(item.name)) {
+      const entry = readDoc(absolute, slug, item.name);
+      if (entry) entries.push(entry);
     }
   }
-  return entries.sort(byOrder);
+  return sortEntries(entries);
 };
 
-const flatten = (entries: Entry[]): Entry[] =>
+export const flatten = (entries: Entry[]): Entry[] =>
   entries.flatMap((entry) => [entry, ...flatten(entry.items ?? [])]);
 
-export const getSite = cache(() => readJson<Site>("site.json"));
-export const getHome = cache(() => readJson<Home>("home.json"));
-export const getTree = cache(() => walk(path.join(root, "docs"), []));
+export const getTree = cache(() => walk(root, []));
 export const getEntries = cache(() => flatten(getTree()));
 
 export const findEntry = (slug: string[]) => {
-  const href = `/docs/${slug.join("/")}`;
+  const href = `/${slug.join("/")}`;
   return getEntries().find((entry) => entry.page.href === href);
 };
 
-export const getReadingOrder = cache(() =>
-  getEntries()
-    .filter((entry) => entry.page.file)
-    .map((entry) => ({ title: entry.page.title, href: entry.page.href })),
-);
+export const getSection = (slug: string[]) =>
+  getTree().find((entry) => entry.page.slug[0] === slug[0]);
 
-export const getNeighbours = (href: string) => {
-  const order = getReadingOrder();
-  const index = order.findIndex((item) => item.href === href);
+export const getNeighbours = (slug: string[]) => {
+  const entry = findEntry(slug);
+  const section = getSection(slug);
+  if (!entry || entry.page.date || !section?.items) return {};
+  const order = flatten([section])
+    .filter((item) => item.page.file && !item.page.date)
+    .map((item) => ({ title: item.page.title, href: item.page.href }));
+  const index = order.findIndex((item) => item.href === entry.page.href);
   if (index === -1) return {};
   return { previous: order[index - 1], next: order[index + 1] };
 };
@@ -247,96 +211,19 @@ export const getTrail = (slug: string[]): Link[] =>
     return entry ? [{ title: entry.page.title, href: entry.page.href }] : [];
   });
 
+export const getLatest = (count: number) =>
+  getEntries()
+    .map((entry) => entry.page)
+    .filter((page) => page.date && page.file)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+    .slice(0, count);
+
 export const toNav = (entries: Entry[]): NavItem[] =>
   entries.map((entry) => ({
     title: entry.page.title,
     href: entry.page.href,
     items: entry.items ? toNav(entry.items) : undefined,
   }));
-
-const readingMinutes = (body: string) =>
-  Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
-
-const readArticle = (fileName: string): Article | null => {
-  const absolute = path.join(root, "articles", fileName);
-  const base = fileName.replace(/\.mdx?$/, "");
-  const dated = base.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
-  const slug = dated ? dated[2] : base;
-  const source = readSource(absolute, titleize(slug));
-  if (source.data.draft === true && process.env.NODE_ENV === "production") return null;
-  const date = day(source.data.date) ?? dated?.[1];
-  if (!date) {
-    throw new Error(
-      `content/${source.file} needs a date. Add "date: 2026-01-31" at the top, or start the file name with 2026-01-31-`,
-    );
-  }
-  const rawTags = source.data.tags;
-  const tags = Array.isArray(rawTags)
-    ? rawTags.map(String)
-    : typeof rawTags === "string"
-      ? rawTags.split(",").map((tag) => tag.trim()).filter(Boolean)
-      : [];
-  return {
-    slug,
-    href: `/articles/${slug}`,
-    title: source.title,
-    description: text(source.data.description) ?? "",
-    date,
-    updated: day(source.data.updated),
-    author: text(source.data.author),
-    tags,
-    minutes: readingMinutes(source.body),
-    file: source.file,
-    format: source.format,
-    body: source.body,
-  };
-};
-
-export const getArticles = cache(() => {
-  const dir = path.join(root, "articles");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((name) => isContent(name) && !isHidden(name))
-    .map(readArticle)
-    .filter((article): article is Article => article !== null)
-    .sort((a, b) => b.date.localeCompare(a.date));
-});
-
-export const getArticle = (slug: string) =>
-  getArticles().find((article) => article.slug === slug);
-
-export const getTags = cache(() => {
-  const counts = new Map<string, number>();
-  for (const article of getArticles()) {
-    for (const tag of article.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  }
-  return [...counts.keys()].sort();
-});
-
-export const getPages = cache((): Page[] => {
-  const dir = path.join(root, "pages");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((name) => isContent(name) && !isHidden(name))
-    .map((name) => {
-      const slug = name.replace(/\.mdx?$/, "");
-      const source = readSource(path.join(dir, name), titleize(slug));
-      return {
-        slug,
-        href: `/${slug}`,
-        title: source.title,
-        description: text(source.data.description) ?? "",
-        updated: day(source.data.updated),
-        file: source.file,
-        format: source.format,
-        body: source.body,
-      };
-    });
-});
-
-export const getPage = (slug: string) => getPages().find((page) => page.slug === slug);
 
 export const editUrl = (file?: string) => {
   const { repo } = getSite();

@@ -1,4 +1,5 @@
-import { getArticles, getSite } from "@/lib/content";
+import { getEntries } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -11,14 +12,17 @@ const escape = (value: string) =>
 
 export function GET() {
   const site = getSite();
-  const items = getArticles()
+  const items = getEntries()
+    .map((entry) => entry.page)
+    .filter((page) => page.date && page.file)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .map(
-      (article) => `    <item>
-      <title>${escape(article.title)}</title>
-      <link>${site.url}${article.href}</link>
-      <guid>${site.url}${article.href}</guid>
-      <pubDate>${new Date(article.date).toUTCString()}</pubDate>
-      <description>${escape(article.description)}</description>
+      (page) => `    <item>
+      <title>${escape(page.title)}</title>
+      <link>${site.url}${page.href}</link>
+      <guid>${site.url}${page.href}</guid>
+      <pubDate>${new Date(page.date as string).toUTCString()}</pubDate>
+      <description>${escape(page.description)}</description>
     </item>`,
     )
     .join("\n");

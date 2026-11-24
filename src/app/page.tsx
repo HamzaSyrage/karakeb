@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleList } from "@/components/article-list";
+import { PostList } from "@/components/post-list";
 import { PageList } from "@/components/page-list";
-import { getArticles, getHome, getSite, getTree } from "@/lib/content";
+import { getLatest, getTree } from "@/lib/content";
+import { getHome, getSite } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const generateMetadata = (): Metadata => {
@@ -15,8 +16,10 @@ export const generateMetadata = (): Metadata => {
 
 export default function HomePage() {
   const home = getHome();
-  const sections = getTree().map((entry) => entry.page);
-  const articles = getArticles().slice(0, home.articlesCount);
+  const sections = getTree()
+    .filter((entry) => entry.items?.length)
+    .map((entry) => entry.page);
+  const latest = getLatest(home.articlesCount);
 
   return (
     <div className="container">
@@ -49,10 +52,10 @@ export default function HomePage() {
         </section>
       )}
 
-      {articles.length > 0 && (
+      {latest.length > 0 && (
         <section className="block">
           <h2>{home.articlesHeading}</h2>
-          <ArticleList articles={articles} />
+          <PostList pages={latest} />
         </section>
       )}
     </div>

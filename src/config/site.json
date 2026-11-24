@@ -6,17 +6,39 @@
   "lang": "en",
   "dir": "ltr",
   "locale": "en_US",
-  "keywords": ["linux", "bash", "shell", "programming", "documentation", "open source"],
+  "keywords": [
+    "linux",
+    "bash",
+    "shell",
+    "programming",
+    "documentation",
+    "open source"
+  ],
   "nav": [
-    { "label": "Docs", "href": "/docs" },
-    { "label": "Articles", "href": "/articles" },
-    { "label": "About", "href": "/about" }
+    {
+      "label": "Docs",
+      "href": "/docs"
+    },
+    {
+      "label": "Articles",
+      "href": "/articles"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    }
   ],
   "footer": {
     "text": "Written by the community, free for everyone.",
     "links": [
-      { "label": "GitHub", "href": "https://github.com/karakeb/karakeb" },
-      { "label": "RSS", "href": "/feed.xml" }
+      {
+        "label": "GitHub",
+        "href": "https://github.com/karakeb/karakeb"
+      },
+      {
+        "label": "RSS",
+        "href": "/feed.xml"
+      }
     ]
   },
   "repo": {
@@ -24,10 +46,6 @@
     "branch": "main"
   },
   "labels": {
-    "docs": "Docs",
-    "docsDescription": "Everything from your first terminal command to writing real programs.",
-    "articles": "Articles",
-    "articlesDescription": "Longer reads, how-tos and notes from the community.",
     "search": "Search",
     "searchPlaceholder": "Search docs and articles",
     "noResults": "Nothing found. Try different words.",
@@ -39,9 +57,9 @@
     "previous": "Previous",
     "next": "Next",
     "minRead": "min read",
-    "tagged": "Tagged",
     "notFoundTitle": "This page does not exist",
     "notFoundText": "The link may be old, or the page was moved.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "pages": "Pages"
   }
 }

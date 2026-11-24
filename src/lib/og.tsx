@@ -23,7 +23,7 @@ export function renderOg({ title, kicker, brand }: OgInput) {
           color: "#ececec",
         }}
       >
-        <div style={{ fontSize: 30, color: "#fb923c", display: "flex" }}>
+        <div style={{ fontSize: 30, color: "#60a5fa", display: "flex" }}>
           {kicker ?? ""}
         </div>
         <div

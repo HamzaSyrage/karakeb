@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Search } from "@/components/search";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { getSite } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
 export function Header() {
   const site = getSite();
