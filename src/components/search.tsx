@@ -80,7 +80,7 @@ export function Search({ label, placeholder, empty }: Props) {
 
   return (
     <>
-      <button type="button" className="search-trigger" onClick={open}>
+      <button type="button" className="search-trigger" aria-label={label} onClick={open}>
         <SearchIcon size={15} />
         <span>{label}</span>
         <kbd>/</kbd>

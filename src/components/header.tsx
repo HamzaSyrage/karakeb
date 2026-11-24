@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MobileNav } from "@/components/mobile-nav";
 import { Search } from "@/components/search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getSite } from "@/lib/site";
@@ -21,6 +22,7 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
+          <MobileNav items={site.nav} label={labels.menu} />
           <Search
             label={labels.search}
             placeholder={labels.searchPlaceholder}
