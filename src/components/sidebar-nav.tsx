@@ -3,7 +3,7 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/lib/content";
 
 interface ListProps {
@@ -43,9 +43,28 @@ function NavList({ items, pathname, onNavigate, depth = 0 }: ListProps) {
 export function SidebarNav({ items, label }: { items: NavItem[]; label: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside) return;
+
+    const reveal = () => {
+      const active = aside.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!active) return;
+      const box = aside.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      aside.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+    };
+
+    const frame = requestAnimationFrame(reveal);
+    document.fonts?.ready.then(reveal).catch(() => {});
+
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" ref={asideRef}>
       <button
         type="button"
         className="sidebar-toggle"
