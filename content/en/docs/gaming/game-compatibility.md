@@ -4,6 +4,9 @@ description: "Notes from running games under Wine and Proton, and how to record 
 order: 2
 ---
 
+> [!WARNING]
+> This is an archived community compatibility table. Some rows name repacks and cracks; they are recorded as history, not recommended. Where possible, buy the game or use a demo. Steps below refer to software you already have.
+
 The community keeps a compatibility database: game name, source, steps, issues and whether it works out of the box. The point is to save the next person an evening.
 
 ## What the notes record

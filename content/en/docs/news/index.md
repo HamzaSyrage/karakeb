@@ -4,6 +4,9 @@ description: "A dated digest of news the community found worth keeping."
 order: 1
 ---
 
+> [!WARNING]
+> Some items below mention cracks, activation tools and repacks. They are archived community notes about what happened, not instructions. Prefer official sources and legal software. Dates are when the note was written, not when the software shipped.
+
 The chat moves fast. This page keeps only items with a lasting consequence: a broken update, a security problem, a new distribution, or a change in how games run.
 
 ## 2026-02 — Windows update breaks games

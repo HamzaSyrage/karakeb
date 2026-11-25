@@ -19,13 +19,16 @@ fc-list | grep -i font-name
 
 For a system-wide install, use `/usr/local/share/fonts` or `/usr/share/fonts`.
 
-## Families in the archive
+## What the archive contains
 
-- **Cairo** — a variable sans family with static weights, a good interface and body font.
-- **Thmanyah** — a modern Arabic family with serif, text and sans styles, intended for editorial use.
+- **Cairo** — a variable sans family with static weights, a good interface and body font. Licensed under the SIL Open Font License, so it is bundled here.
+
+Two other families were discussed in the chat but are **not** bundled, because their licence does not clearly allow redistribution:
+
+- **Thmanyah** — a modern Arabic family with serif, text and sans styles, intended for editorial use. Get it from the foundry.
 - **American Scribe** — a display script font. Fun for a poster; not for body text.
 
-The archive also contains the licence files. Read them before redistributing a font.
+The archive includes Cairo's licence and README. Read them before redistributing a font.
 
 ## Download
 
