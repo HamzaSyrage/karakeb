@@ -1,13 +1,13 @@
 :root {
-  --bg: #ffffff;
-  --fg: #18181b;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --soft: #f4f4f5;
-  --accent: #2563eb;
-  --code-bg: #fafafa;
-  --scrollbar: #d4d4d8;
-  --scrollbar-hover: #a1a1aa;
+  --bg: #faf8f5;
+  --fg: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --soft: #f5f3ef;
+  --accent: #1d4ed8;
+  --code-bg: #f3f0ea;
+  --scrollbar: #d6d3d1;
+  --scrollbar-hover: #a8a29e;
   --radius: 8px;
   --sans: var(--font-geist-sans), system-ui, sans-serif;
   --mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -26,7 +26,6 @@
   --scrollbar-hover: #52525b;
   color-scheme: dark;
 }
-
 *,
 *::before,
 *::after {
@@ -558,6 +557,7 @@ html[dir="rtl"] .sidebar > * {
 @media (min-width: 861px) {
   html[dir="rtl"] .sidebar {
     padding-right: 1rem;
+    scrollbar-gutter: stable;
   }
 }
 
