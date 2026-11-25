@@ -26,7 +26,7 @@ A separate prefix per application keeps a broken install from poisoning the rest
 
 ## Virtual machines
 
-A Windows VM is the most compatible option and the most expensive. With KVM/QEMU and GPU passthrough, a VM can run games and creative apps at near-native speed, at a 5–10% cost and with a second GPU or a supported single-GPU setup.
+A Windows VM is the most compatible option and the most expensive. With KVM/QEMU and GPU passthrough, a VM can run games and creative apps at near-native speed, at a 5-10% cost and with a second GPU or a supported single-GPU setup.
 
 **WinApps** and **WinBoat** make the integration nicer: Windows applications appear in the Linux application menu, with shared folders and clipboard. Under the hood, Windows still runs in a VM.
 

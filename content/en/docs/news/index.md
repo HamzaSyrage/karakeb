@@ -27,7 +27,7 @@ A crack for a Denuvo-protected game shipped a Linux build that runs at ring 3 in
 
 ## 2026-07 - Hypervisor cracks and VMs
 
-Hypervisor-based cracks cannot run under Wine because they need to sit above the Windows kernel. The workable route is a Windows VM with GPU passthrough, at a 5–10% performance cost. The same notes apply: archived, legally risky, not maintained.
+Hypervisor-based cracks cannot run under Wine because they need to sit above the Windows kernel. The workable route is a Windows VM with GPU passthrough, at a 5-10% performance cost. The same notes apply: archived, legally risky, not maintained.
 
 ## How to read old news
 
