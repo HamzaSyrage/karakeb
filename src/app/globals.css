@@ -546,6 +546,21 @@ kbd {
   font-size: 0.9375rem;
 }
 
+/* Keep the sidebar scrollbar on the outer (right) edge in Arabic */
+html[dir="rtl"] .sidebar {
+  direction: ltr;
+}
+
+html[dir="rtl"] .sidebar > * {
+  direction: rtl;
+}
+
+@media (min-width: 861px) {
+  html[dir="rtl"] .sidebar {
+    padding-right: 1rem;
+  }
+}
+
 .sidebar-toggle {
   display: none;
 }
