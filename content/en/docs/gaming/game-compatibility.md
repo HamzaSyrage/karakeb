@@ -11,11 +11,11 @@ The community keeps a compatibility database: game name, source, steps, issues a
 
 ## What the notes record
 
-- **Game** — the exact title, including edition or remaster.
-- **Source** — store, repack or abandonware archive. Keep it factual.
-- **Steps** — DLL overrides, `protontricks` packages, launch options.
-- **Issues** — controller support, cutscenes, frame caps, audio.
-- **Verdict** — works out of the box, works with steps, or broken.
+- **Game** - the exact title, including edition or remaster.
+- **Source** - store, repack or abandonware archive. Keep it factual.
+- **Steps** - DLL overrides, `protontricks` packages, launch options.
+- **Issues** - controller support, cutscenes, frame caps, audio.
+- **Verdict** - works out of the box, works with steps, or broken.
 
 ## Common fixes
 

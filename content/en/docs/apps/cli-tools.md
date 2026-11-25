@@ -54,11 +54,11 @@ watch -n 1 -d sensors
 
 ## A few more
 
-- `ripgrep` (`rg`) — fast recursive search.
-- `fd` — friendlier `find`.
-- `bat` — `cat` with syntax highlighting.
-- `tree` — directory trees.
-- `ncdu` — interactive disk usage.
-- `tmux` — persistent terminal sessions.
+- `ripgrep` (`rg`) - fast recursive search.
+- `fd` - friendlier `find`.
+- `bat` - `cat` with syntax highlighting.
+- `tree` - directory trees.
+- `ncdu` - interactive disk usage.
+- `tmux` - persistent terminal sessions.
 
 Install them from the distribution repository unless a page says otherwise. They are small and remove cleanly.

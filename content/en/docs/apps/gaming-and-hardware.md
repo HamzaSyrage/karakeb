@@ -20,9 +20,9 @@ Use a separate prefix per application when versions conflict. `WINEPREFIX=~/.win
 
 ## Launchers
 
-- **Lutris** — a general launcher with community install scripts for many games and emulators.
-- **Heroic Games Launcher** — Epic, GOG and Amazon Games in one app, with Wine and Proton management.
-- **Steam** — Proton is built in; enable it in Steam Play settings.
+- **Lutris** - a general launcher with community install scripts for many games and emulators.
+- **Heroic Games Launcher** - Epic, GOG and Amazon Games in one app, with Wine and Proton management.
+- **Steam** - Proton is built in; enable it in Steam Play settings.
 
 ## Weylus
 

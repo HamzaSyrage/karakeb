@@ -20,9 +20,9 @@ winecfg
 
 ## المشغلات
 
-- **Lutris** — مشغّل عام مع سكربتات تثبيت مجتمعية لألعاب ومحاكيات كثيرة.
-- **Heroic Games Launcher** — Epic و GOG و Amazon في تطبيق واحد مع إدارة Wine و Proton.
-- **Steam** — Proton مدمج؛ فعّله في إعدادات Steam Play.
+- **Lutris** - مشغّل عام مع سكربتات تثبيت مجتمعية لألعاب ومحاكيات كثيرة.
+- **Heroic Games Launcher** - Epic و GOG و Amazon في تطبيق واحد مع إدارة Wine و Proton.
+- **Steam** - Proton مدمج؛ فعّله في إعدادات Steam Play.
 
 ## Weylus
 

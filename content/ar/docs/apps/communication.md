@@ -26,8 +26,8 @@ flatpak install flathub org.ferdium.Ferdium
 
 ## ماتريكس وتلغرام
 
-- **Element** — عميل ماتريكس المرجعي.
-- **Telegram Desktop** — العميل الرسمي، متاح من Flathub ومعظم المستودعات.
+- **Element** - عميل ماتريكس المرجعي.
+- **Telegram Desktop** - العميل الرسمي، متاح من Flathub ومعظم المستودعات.
 
 ## قواعد
 

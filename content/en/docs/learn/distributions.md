@@ -8,9 +8,9 @@ Every distribution is Linux plus choices: package manager, release model, defaul
 
 ## Release models
 
-- **Fixed release** — a new major version every 6–12 months, with security updates in between. Predictable, good for work machines. Examples: Fedora, Ubuntu, Debian stable, Linux Mint.
-- **Rolling release** — packages move continuously. Newer software, but you update more often and occasionally fix breakage. Examples: Arch, openSUSE Tumbleweed, EndeavourOS.
-- **Immutable / image based** — the system is replaced atomically, and apps live in containers or Flatpaks. Robust updates, different habits. Examples: Fedora Silverblue, openSUSE Aeon.
+- **Fixed release** - a new major version every 6–12 months, with security updates in between. Predictable, good for work machines. Examples: Fedora, Ubuntu, Debian stable, Linux Mint.
+- **Rolling release** - packages move continuously. Newer software, but you update more often and occasionally fix breakage. Examples: Arch, openSUSE Tumbleweed, EndeavourOS.
+- **Immutable / image based** - the system is replaced atomically, and apps live in containers or Flatpaks. Robust updates, different habits. Examples: Fedora Silverblue, openSUSE Aeon.
 
 ## The main families
 

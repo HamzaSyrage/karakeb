@@ -8,7 +8,7 @@ GNOME ships a clean desktop and expects you to add what you need. Extensions are
 
 ## Pages
 
-- [Extensions](/docs/gnome/extensions) — a working catalogue, plus community extensions and manual installation.
+- [Extensions](/docs/gnome/extensions) - a working catalogue, plus community extensions and manual installation.
 
 ## Before you install
 

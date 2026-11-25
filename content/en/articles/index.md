@@ -8,8 +8,8 @@ Articles are longer, dated pieces. They explain a topic rather than list command
 
 ## Published
 
-- [NixOS, explained](/articles/nixos) — why a declarative distribution became popular.
-- [Windows apps on Linux](/articles/windows-apps-on-linux) — Wine, VMs and the trade-offs.
+- [NixOS, explained](/articles/nixos) - why a declarative distribution became popular.
+- [Windows apps on Linux](/articles/windows-apps-on-linux) - Wine, VMs and the trade-offs.
 
 ## About dates
 

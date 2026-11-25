@@ -8,9 +8,9 @@ Linux is a kernel: the part of the system that talks to hardware, manages memory
 
 ## The three layers
 
-- **Kernel** — drivers, memory, CPU scheduling, filesystems, networking.
-- **User space** — the shell, desktop, services and applications.
-- **Distribution** — the project that packages the kernel, tools and installer together and maintains them.
+- **Kernel** - drivers, memory, CPU scheduling, filesystems, networking.
+- **User space** - the shell, desktop, services and applications.
+- **Distribution** - the project that packages the kernel, tools and installer together and maintains them.
 
 A distribution decides which package manager you use, how often software updates, and what the default desktop looks like. The kernel underneath is the same family everywhere.
 

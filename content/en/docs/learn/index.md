@@ -8,13 +8,13 @@ This section is a guided start, not a complete book. Read the pages in order the
 
 ## Path
 
-1. [What Linux is](/docs/learn/what-is-linux) — kernel, distribution, user space.
-2. [Choosing a distribution](/docs/learn/distributions) — fixed release or rolling, and which family fits you.
-3. [Commands you will use every day](/docs/learn/commands) — files, permissions, packages.
-4. [The filesystem](/docs/learn/filesystem) — where things live and why.
-5. [Kernel and boot](/docs/learn/kernel-and-boot) — modules, initramfs, boot loaders, logs.
-6. [Network and processes](/docs/learn/network-and-processes) — interfaces, sockets, jobs, signals.
-7. [Shell and scripts](/docs/learn/shell-and-scripts) — variables, quoting, loops and safe scripts.
+1. [What Linux is](/docs/learn/what-is-linux) - kernel, distribution, user space.
+2. [Choosing a distribution](/docs/learn/distributions) - fixed release or rolling, and which family fits you.
+3. [Commands you will use every day](/docs/learn/commands) - files, permissions, packages.
+4. [The filesystem](/docs/learn/filesystem) - where things live and why.
+5. [Kernel and boot](/docs/learn/kernel-and-boot) - modules, initramfs, boot loaders, logs.
+6. [Network and processes](/docs/learn/network-and-processes) - interfaces, sockets, jobs, signals.
+7. [Shell and scripts](/docs/learn/shell-and-scripts) - variables, quoting, loops and safe scripts.
 
 ## How to practise
 

@@ -17,10 +17,10 @@ Wine implements Windows system calls in user space. It is not an emulator, so pe
 
 Useful tools:
 
-- **Bottles** — manages Wine prefixes per app.
-- **Lutris** — game and app install scripts.
-- **winetricks** — installs common Windows components.
-- **protontricks** — the same for Steam Proton prefixes.
+- **Bottles** - manages Wine prefixes per app.
+- **Lutris** - game and app install scripts.
+- **winetricks** - installs common Windows components.
+- **protontricks** - the same for Steam Proton prefixes.
 
 A separate prefix per application keeps a broken install from poisoning the rest.
 

@@ -8,19 +8,19 @@ Start with **Learn** if Linux is new to you. The other sections are references y
 
 ## Sections
 
-- [Learn](/docs/learn) — distributions, commands, filesystem, kernel, network and shell.
-- [Scripts](/docs/scripts) — small shell scripts and desktop entries.
-- [Apps](/docs/apps) — GUI apps, CLI tools and communication clients.
-- [GNOME](/docs/gnome) — extensions that make the desktop better.
-- [Troubleshooting](/docs/troubleshooting) — fixes collected from real problems.
-- [Install](/docs/install) — dual boot, EFI and recovery.
-- [Gaming](/docs/gaming) — library, compatibility and emulators.
-- [Resources](/docs/resources) — courses, channels, fonts and wallpapers.
-- [News](/docs/news) — dated notes worth keeping.
-- [Windows](/docs/windows) — archived Windows notes.
-- [Linux games](/docs/linux-games) — archived game notes.
+- [Learn](/docs/learn) - distributions, commands, filesystem, kernel, network and shell.
+- [Scripts](/docs/scripts) - small shell scripts and desktop entries.
+- [Apps](/docs/apps) - GUI apps, CLI tools and communication clients.
+- [GNOME](/docs/gnome) - extensions that make the desktop better.
+- [Troubleshooting](/docs/troubleshooting) - fixes collected from real problems.
+- [Install](/docs/install) - dual boot, EFI and recovery.
+- [Gaming](/docs/gaming) - library, compatibility and emulators.
+- [Resources](/docs/resources) - courses, channels, fonts and wallpapers.
+- [News](/docs/news) - dated notes worth keeping.
+- [Windows](/docs/windows) - archived Windows notes.
+- [Linux games](/docs/linux-games) - archived game notes.
 
-- [Contributing](/docs/contributing) — page structure, front matter and the writing rules.
+- [Contributing](/docs/contributing) - page structure, front matter and the writing rules.
 
 ## Conventions
 

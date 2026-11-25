@@ -8,10 +8,10 @@ This is a working list, not a ranking. Every entry earns its place by doing one 
 
 ## Pages
 
-- [GUI apps](/docs/apps/gui-apps) — desktop programs for files, images, video, office and system settings.
-- [CLI tools](/docs/apps/cli-tools) — small terminal tools worth learning.
-- [Communication](/docs/apps/communication) — messaging clients and all-in-one apps.
-- [Gaming and hardware](/docs/apps/gaming-and-hardware) — Wine, launchers and vendor tools.
+- [GUI apps](/docs/apps/gui-apps) - desktop programs for files, images, video, office and system settings.
+- [CLI tools](/docs/apps/cli-tools) - small terminal tools worth learning.
+- [Communication](/docs/apps/communication) - messaging clients and all-in-one apps.
+- [Gaming and hardware](/docs/apps/gaming-and-hardware) - Wine, launchers and vendor tools.
 
 ## Installing
 

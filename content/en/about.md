@@ -11,14 +11,14 @@ This site is the durable part of those conversations. It is not a chat archive. 
 
 ## What is inside
 
-- **Learn** — a starting path through Linux: distributions, commands, the filesystem, the kernel, networking and shell scripting.
-- **Scripts** — small, readable shell scripts for everyday tasks.
-- **Apps** — desktop apps and command-line tools the community recommends.
-- **GNOME** — extensions and desktop tweaks.
-- **Troubleshooting** — fixes for codecs, dual boot, networking, memory use and more.
-- **Gaming** — a games library, compatibility notes and emulators.
-- **Resources** — courses, channels, fonts and wallpapers.
-- **News and archives** — dated notes, plus Windows and Linux-games material kept for reference.
+- **Learn** - a starting path through Linux: distributions, commands, the filesystem, the kernel, networking and shell scripting.
+- **Scripts** - small, readable shell scripts for everyday tasks.
+- **Apps** - desktop apps and command-line tools the community recommends.
+- **GNOME** - extensions and desktop tweaks.
+- **Troubleshooting** - fixes for codecs, dual boot, networking, memory use and more.
+- **Gaming** - a games library, compatibility notes and emulators.
+- **Resources** - courses, channels, fonts and wallpapers.
+- **News and archives** - dated notes, plus Windows and Linux-games material kept for reference.
 
 ## How the pages are written
 

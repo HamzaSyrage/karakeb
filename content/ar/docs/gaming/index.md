@@ -8,16 +8,16 @@ order: 1
 
 ## الصفحات
 
-- [مكتبة الألعاب](/docs/gaming/games-library) — قائمة المجتمع المنسقة بين المستقل والعظيم والمحاكاة.
-- [توافق الألعاب](/docs/gaming/game-compatibility) — ملاحظات من تجربة الألعاب على Wine و Proton.
-- [المحاكيات](/docs/gaming/emulators) — محاكاة Switch والملفات التي تحتاجها.
-- [أرشيف ألعاب لينكس](/docs/linux-games) — ملاحظات مجتمعية قديمة، محفوظة للرجوع مع تحذير.
+- [مكتبة الألعاب](/docs/gaming/games-library) - قائمة المجتمع المنسقة بين المستقل والعظيم والمحاكاة.
+- [توافق الألعاب](/docs/gaming/game-compatibility) - ملاحظات من تجربة الألعاب على Wine و Proton.
+- [المحاكيات](/docs/gaming/emulators) - محاكاة Switch والملفات التي تحتاجها.
+- [أرشيف ألعاب لينكس](/docs/linux-games) - ملاحظات مجتمعية قديمة، محفوظة للرجوع مع تحذير.
 
 ## الطبقات
 
-1. **التعريف** — Mesa لـ Intel/AMD، والتعريف الاحتكاري لـ NVIDIA.
-2. **Wine أو Proton** — Proton بناء Valve من Wine مع رقع خاصة بالألعاب.
-3. **المشغّل** — Steam أو Lutris أو Heroic.
-4. **إصلاحات اللعبة** — تجاوزات DLL و `protontricks` و `winetricks` وخيارات التشغيل.
+1. **التعريف** - Mesa لـ Intel/AMD، والتعريف الاحتكاري لـ NVIDIA.
+2. **Wine أو Proton** - Proton بناء Valve من Wine مع رقع خاصة بالألعاب.
+3. **المشغّل** - Steam أو Lutris أو Heroic.
+4. **إصلاحات اللعبة** - تجاوزات DLL و `protontricks` و `winetricks` وخيارات التشغيل.
 
 غيّر طبقة واحدة في كل مرة، وسجّل إصدار Proton الذي نجح. اللعبة التي تنكسر بعد تحديث تعمل غالباً مع بناء Proton السابق.

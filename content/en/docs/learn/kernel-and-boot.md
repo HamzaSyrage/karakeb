@@ -18,9 +18,9 @@ Drivers are usually **kernel modules**. List them with `lsmod`, inspect one with
 ## The boot chain
 
 1. **Firmware** selects a boot entry (UEFI) or reads the first sector (BIOS).
-2. **Boot loader** — GRUB, systemd-boot or rEFInd — loads the kernel and initramfs.
+2. **Boot loader** - GRUB, systemd-boot or rEFInd - loads the kernel and initramfs.
 3. **initramfs** is a small temporary filesystem with the modules needed to find the real root.
-4. **init system** — usually systemd — mounts the rest and starts services.
+4. **init system** - usually systemd - mounts the rest and starts services.
 
 If the kernel cannot find the root filesystem, the boot drops to an emergency shell. That usually means a missing storage driver in initramfs, a wrong root UUID, or a damaged `fstab`.
 

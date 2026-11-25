@@ -8,9 +8,9 @@ order: 1
 
 ## الصفحات
 
-- [تبديل لوحة اللمس](/docs/scripts/touchpad-toggle) — شغّل لوحة اللمس وأطفئها من اختصار.
-- [ملفات سطح المكتب](/docs/scripts/desktop-entries) — ضع سكربتاً أو AppImage في قائمة التطبيقات.
-- [يوتيوب والوسائط](/docs/scripts/youtube-and-media) — yt-dlp و ffmpeg و scrcpy وفحوص نظام سريعة.
+- [تبديل لوحة اللمس](/docs/scripts/touchpad-toggle) - شغّل لوحة اللمس وأطفئها من اختصار.
+- [ملفات سطح المكتب](/docs/scripts/desktop-entries) - ضع سكربتاً أو AppImage في قائمة التطبيقات.
+- [يوتيوب والوسائط](/docs/scripts/youtube-and-media) - yt-dlp و ffmpeg و scrcpy وفحوص نظام سريعة.
 
 ## كيف تشغّل سكربتاً
 

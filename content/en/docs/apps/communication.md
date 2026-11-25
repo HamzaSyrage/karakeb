@@ -26,8 +26,8 @@ flatpak install flathub org.ferdium.Ferdium
 
 ## Matrix and Telegram
 
-- **Element** — the reference Matrix client.
-- **Telegram Desktop** — official client, available from Flathub and most repositories.
+- **Element** - the reference Matrix client.
+- **Telegram Desktop** - official client, available from Flathub and most repositories.
 
 ## Rules
 

@@ -12,21 +12,21 @@ This list is a shared reference, not a ranking. Most titles run through Steam Pr
 
 ## AAA and publishers
 
-- **2K** — BioShock, BioShock Infinite, Mafia II: Definitive Edition, Sid Meier's Civilization VI.
-- **Activision** — Call of Duty: Modern Warfare 2 Campaign Remastered, Crash Bandicoot 4, Crash Bandicoot N. Sane Trilogy.
-- **Bandai Namco** — Armored Core VI, Dark Souls Remastered, Elden Ring, Little Nightmares II, Pac-Man World Re-Pac.
-- **Bethesda** — Dishonored, DOOM 64, DOOM Eternal, Fallout: New Vegas, Quake (Enhanced).
-- **Capcom** — Devil May Cry 5, Resident Evil 2, Resident Evil 4 (Remake), Resident Evil Village.
-- **CD Projekt Red** — Cyberpunk 2077, The Witcher 3: Wild Hunt.
-- **EA** — Command & Conquer: Red Alert 2 + Yuri's Revenge, Command & Conquer: Generals + Zero Hour, It Takes Two, Mirror's Edge, Star Wars Battlefront II, Titanfall 2.
-- **Konami** — Metal Gear Solid V: The Phantom Pain, Metal Gear Solid Delta.
-- **Paradox** — Cities: Skylines, Crusader Kings III.
-- **PlayStation Studios** — Death Stranding Director's Cut, Detroit: Become Human, God of War, God of War Ragnarok, Horizon Zero Dawn, Marvel's Spider-Man Remastered, Ratchet & Clank: Rift Apart, The Last of Us, Uncharted 4.
-- **Rockstar** — Grand Theft Auto: San Andreas, L.A. Noire, Red Dead Redemption 2.
-- **SEGA** — Metaphor: ReFantazio, Puyo Puyo Tetris 2, Total War: Three Kingdoms, Yakuza 0.
-- **Square Enix** — HITMAN 3, Marvel's Guardians of the Galaxy.
-- **Ubisoft** — Anno 1800, Anno 2070, Assassin's Creed II, Assassin's Creed III Remastered, Assassin's Creed IV: Black Flag, Assassin's Creed Brotherhood, Assassin's Creed Origins, Assassin's Creed Revelations, Assassin's Creed Unity, Assassin's Creed Mirage, Child of Light, Far Cry 2, Valiant Hearts.
-- **Xbox Studios** — Age of Empires IV, Forza Horizon 5, Ori and the Will of the Wisps, Psychonauts 2.
+- **2K** - BioShock, BioShock Infinite, Mafia II: Definitive Edition, Sid Meier's Civilization VI.
+- **Activision** - Call of Duty: Modern Warfare 2 Campaign Remastered, Crash Bandicoot 4, Crash Bandicoot N. Sane Trilogy.
+- **Bandai Namco** - Armored Core VI, Dark Souls Remastered, Elden Ring, Little Nightmares II, Pac-Man World Re-Pac.
+- **Bethesda** - Dishonored, DOOM 64, DOOM Eternal, Fallout: New Vegas, Quake (Enhanced).
+- **Capcom** - Devil May Cry 5, Resident Evil 2, Resident Evil 4 (Remake), Resident Evil Village.
+- **CD Projekt Red** - Cyberpunk 2077, The Witcher 3: Wild Hunt.
+- **EA** - Command & Conquer: Red Alert 2 + Yuri's Revenge, Command & Conquer: Generals + Zero Hour, It Takes Two, Mirror's Edge, Star Wars Battlefront II, Titanfall 2.
+- **Konami** - Metal Gear Solid V: The Phantom Pain, Metal Gear Solid Delta.
+- **Paradox** - Cities: Skylines, Crusader Kings III.
+- **PlayStation Studios** - Death Stranding Director's Cut, Detroit: Become Human, God of War, God of War Ragnarok, Horizon Zero Dawn, Marvel's Spider-Man Remastered, Ratchet & Clank: Rift Apart, The Last of Us, Uncharted 4.
+- **Rockstar** - Grand Theft Auto: San Andreas, L.A. Noire, Red Dead Redemption 2.
+- **SEGA** - Metaphor: ReFantazio, Puyo Puyo Tetris 2, Total War: Three Kingdoms, Yakuza 0.
+- **Square Enix** - HITMAN 3, Marvel's Guardians of the Galaxy.
+- **Ubisoft** - Anno 1800, Anno 2070, Assassin's Creed II, Assassin's Creed III Remastered, Assassin's Creed IV: Black Flag, Assassin's Creed Brotherhood, Assassin's Creed Origins, Assassin's Creed Revelations, Assassin's Creed Unity, Assassin's Creed Mirage, Child of Light, Far Cry 2, Valiant Hearts.
+- **Xbox Studios** - Age of Empires IV, Forza Horizon 5, Ori and the Will of the Wisps, Psychonauts 2.
 
 ## Emulation
 

@@ -35,8 +35,8 @@ Read what each toggle does before applying it. A debloat tool can remove a compo
 
 ## Architecture and runtimes
 
-- **DirectX End-User Runtime** — for old games that need legacy D3D libraries: [Microsoft download](https://www.microsoft.com/en-us/download/details.aspx?id=8109)
-- **Visual C++ redistributables** — required by many applications: [Microsoft docs](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+- **DirectX End-User Runtime** - for old games that need legacy D3D libraries: [Microsoft download](https://www.microsoft.com/en-us/download/details.aspx?id=8109)
+- **Visual C++ redistributables** - required by many applications: [Microsoft docs](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
 
 ## LTSC media
 

@@ -35,8 +35,8 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
 
 ## المعمارية وبيئات التشغيل
 
-- **DirectX End-User Runtime** — للألعاب القديمة التي تحتاج مكتبات D3D القديمة: [تنزيل مايكروسوفت](https://www.microsoft.com/en-us/download/details.aspx?id=8109)
-- **Visual C++ redistributables** — تحتاجها تطبيقات كثيرة: [توثيق مايكروسوفت](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+- **DirectX End-User Runtime** - للألعاب القديمة التي تحتاج مكتبات D3D القديمة: [تنزيل مايكروسوفت](https://www.microsoft.com/en-us/download/details.aspx?id=8109)
+- **Visual C++ redistributables** - تحتاجها تطبيقات كثيرة: [توثيق مايكروسوفت](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
 
 ## وسائط LTSC
 

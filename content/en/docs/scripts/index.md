@@ -8,9 +8,9 @@ These scripts are short on purpose. Read one, change the paths, test it, then ke
 
 ## Pages
 
-- [Touchpad toggle](/docs/scripts/touchpad-toggle) — turn the touchpad on and off from a shortcut.
-- [Desktop entries](/docs/scripts/desktop-entries) — put a script or an AppImage in your applications menu.
-- [YouTube and media](/docs/scripts/youtube-and-media) — yt-dlp, ffmpeg, scrcpy and quick system checks.
+- [Touchpad toggle](/docs/scripts/touchpad-toggle) - turn the touchpad on and off from a shortcut.
+- [Desktop entries](/docs/scripts/desktop-entries) - put a script or an AppImage in your applications menu.
+- [YouTube and media](/docs/scripts/youtube-and-media) - yt-dlp, ffmpeg, scrcpy and quick system checks.
 
 ## How to run a script
 
