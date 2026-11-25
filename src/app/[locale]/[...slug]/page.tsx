@@ -84,9 +84,9 @@ export default async function ContentPage({ params }: Props) {
         <header>
           <h1>{page.title}</h1>
           {page.description && <p className="lead">{page.description}</p>}
-          {page.date && (
+          {page.file && (
             <p className="muted meta">
-              <time dateTime={page.date}>{formatDate(page.date, lang)}</time>
+              {page.date && <time dateTime={page.date}>{formatDate(page.date, lang)}</time>}
               {page.author && <span>{page.author}</span>}
               <span>
                 {page.minutes} {labels.minRead}
