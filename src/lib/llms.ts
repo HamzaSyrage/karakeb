@@ -1,17 +1,18 @@
 import { type Doc, type Entry, flatten, getEntries, getTree } from "@/lib/content";
+import type { Locale } from "@/lib/locale";
 import { getSite } from "@/lib/site";
 
-const withFile = (entries: Entry[]) => flatten(entries).filter((entry) => entry.page.file && entry.page.body);
+const withFile = (entries: Entry[]) =>
+  flatten(entries).filter((entry) => entry.page.file && entry.page.body);
 
 const link = (page: Doc) => {
-  const { url } = getSite();
   const note = page.description ? `: ${page.description}` : "";
-  return `- [${page.title}](${url}${page.href}.md)${note}`;
+  return `- [${page.title}](${getSite("en").url}${page.href}.md)${note}`;
 };
 
-export const buildIndex = () => {
-  const { name, description, labels } = getSite();
-  const tree = getTree();
+export const buildIndex = (locale: Locale) => {
+  const { name, description, labels } = getSite(locale);
+  const tree = getTree(locale);
 
   const sections = tree
     .filter((entry) => entry.items)
@@ -43,9 +44,9 @@ export const buildPage = (entry: Entry) => {
   return parts.join("\n\n") + "\n";
 };
 
-export const buildFull = () => {
-  const { name, description, url } = getSite();
-  const pages = getEntries()
+export const buildFull = (locale: Locale) => {
+  const { name, description, url } = getSite(locale);
+  const pages = getEntries(locale)
     .filter((entry) => entry.page.file && entry.page.body)
     .map((entry) => `Source: ${url}${entry.page.href}\n\n${buildPage(entry)}`);
   return [`# ${name}\n\n> ${description}`, ...pages].join("\n\n---\n\n") + "\n";

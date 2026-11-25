@@ -8,6 +8,7 @@ import {
 } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Tab, Tabs } from "@/components/tabs";
+import { localeHref, type Locale } from "@/lib/locale";
 
 const textOf = (node: ReactNode): string => {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -34,23 +35,29 @@ function Pre({ children, ...props }: PreProps) {
   );
 }
 
-function Anchor({ href = "", children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  if (href.startsWith("/")) {
+function Anchor({
+  href = "",
+  children,
+  locale,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { locale: Locale }) {
+  const target = localeHref(locale, href);
+  if (target.startsWith("/")) {
     return (
-      <Link href={href} {...props}>
+      <Link href={target} {...props}>
         {children}
       </Link>
     );
   }
-  if (/^https?:\/\//.test(href)) {
+  if (/^https?:\/\//.test(target)) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+      <a href={target} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
     );
   }
   return (
-    <a href={href} {...props}>
+    <a href={target} {...props}>
       {children}
     </a>
   );
@@ -74,12 +81,46 @@ function Callout({ type = "note", children }: { type?: CalloutType; children: Re
   return <div data-callout={type}>{children}</div>;
 }
 
-export const components = {
+interface GalleryItem {
+  src: string;
+  alt?: string;
+  title?: string;
+  href?: string;
+}
+
+function Gallery({ items }: { items: string }) {
+  let list: GalleryItem[] = [];
+  try {
+    list = JSON.parse(items) as GalleryItem[];
+  } catch {
+    list = [];
+  }
+
+  return (
+    <ul className="gallery">
+      {list.map((item) => (
+        <li key={item.src}>
+          <figure>
+            <a href={item.href ?? item.src} target="_blank" rel="noopener noreferrer">
+              <img src={item.src} alt={item.alt ?? item.title ?? ""} loading="lazy" decoding="async" />
+            </a>
+            {item.title && <figcaption>{item.title}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const createComponents = (locale: Locale) => ({
   pre: Pre,
-  a: Anchor,
+  a: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <Anchor locale={locale} {...props} />,
   img: Image,
   table: Table,
   Callout,
   Tabs,
   Tab,
-};
+  Gallery,
+});
+
+export const components = createComponents("en");

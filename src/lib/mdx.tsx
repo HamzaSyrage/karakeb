@@ -8,8 +8,9 @@ import {
   transformerNotationHighlight,
 } from "@shikijs/transformers";
 import type { ShikiTransformer } from "shiki";
-import { components } from "@/components/mdx";
+import { createComponents } from "@/components/mdx";
 import type { Format } from "@/lib/content";
+import type { Locale } from "@/lib/locale";
 import { remarkAlerts } from "@/lib/remark-alerts";
 
 const frame: ShikiTransformer = {
@@ -22,10 +23,10 @@ const frame: ShikiTransformer = {
   },
 };
 
-export async function renderMarkdown(source: string, format: Format) {
+export async function renderMarkdown(source: string, format: Format, locale: Locale) {
   const { content } = await compileMDX({
     source,
-    components,
+    components: createComponents(locale),
     options: {
       mdxOptions: {
         format,

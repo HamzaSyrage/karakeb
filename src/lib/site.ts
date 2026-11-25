@@ -1,5 +1,6 @@
 import homeConfig from "@/config/home";
 import siteConfig from "@/config/site";
+import type { Locale } from "@/lib/locale";
 
 export interface Site {
   name: string;
@@ -27,5 +28,5 @@ export interface Home {
   articlesCount: number;
 }
 
-export const getSite = (): Site => siteConfig;
-export const getHome = (): Home => homeConfig;
+export const getSite = (locale: Locale): Site => siteConfig[locale];
+export const getHome = (locale: Locale): Home => homeConfig[locale];

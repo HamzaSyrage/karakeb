@@ -1,7 +1,8 @@
+import type { Locale } from "@/lib/locale";
 import { getSite } from "@/lib/site";
 
-export function Footer() {
-  const { footer, name } = getSite();
+export function Footer({ locale }: { locale: Locale }) {
+  const { footer, name } = getSite(locale);
 
   return (
     <footer className="footer">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { type Locale, localeHref, locales, switchLocaleHref } from "@/lib/locale";
 import { getSite } from "@/lib/site";
 
 interface MetaInput {
@@ -12,28 +13,39 @@ interface MetaInput {
   image?: string;
 }
 
-export const pageMeta = ({
-  title,
-  description,
-  path,
-  type = "website",
-  published,
-  modified,
-  tags,
-  image = "/og/site",
-}: MetaInput): Metadata => {
-  const site = getSite();
+const markdownPath = (locale: Locale, path: string) =>
+  `/${locale}${path === "/" ? "/index" : path}.md`;
+
+export const pageMeta = (
+  locale: Locale,
+  {
+    title,
+    description,
+    path,
+    type = "website",
+    published,
+    modified,
+    tags,
+    image = "/og/site",
+  }: MetaInput,
+): Metadata => {
+  const site = getSite(locale);
   const text = description || site.description;
   const full = title ? `${title} | ${site.name}` : site.name;
+  const languages = Object.fromEntries(
+    locales.map((code) => [getSite(code).lang, switchLocaleHref(path, code)]),
+  );
+
   return {
     title,
     description: text,
     keywords: tags,
     alternates: {
       canonical: path,
+      languages: { ...languages, "x-default": switchLocaleHref(path, "en") },
       types: {
-        "text/markdown": path === "/" ? "/index.md" : `${path}.md`,
-        "application/rss+xml": "/feed.xml",
+        "text/markdown": markdownPath(locale, path),
+        "application/rss+xml": `/${locale}/feed.xml`,
       },
     },
     openGraph: {
@@ -59,25 +71,29 @@ export const pageMeta = ({
   };
 };
 
-export const absolute = (href: string) => new URL(href, getSite().url).toString();
+export const absolute = (href: string, base = getSite("en").url) =>
+  new URL(href, base).toString();
 
-export const articleSchema = (input: {
-  title: string;
-  description: string;
-  href: string;
-  published?: string;
-  modified?: string;
-  author?: string;
-  type?: "Article" | "TechArticle";
-}) => {
-  const site = getSite();
+export const articleSchema = (
+  locale: Locale,
+  input: {
+    title: string;
+    description: string;
+    href: string;
+    published?: string;
+    modified?: string;
+    author?: string;
+    type?: "Article" | "TechArticle";
+  },
+) => {
+  const site = getSite(locale);
   return {
     "@context": "https://schema.org",
     "@type": input.type ?? "Article",
     headline: input.title,
     description: input.description,
-    url: absolute(input.href),
-    mainEntityOfPage: absolute(input.href),
+    url: absolute(input.href, site.url),
+    mainEntityOfPage: absolute(input.href, site.url),
     datePublished: input.published,
     dateModified: input.modified ?? input.published,
     inLanguage: site.lang,
@@ -86,25 +102,31 @@ export const articleSchema = (input: {
   };
 };
 
-export const breadcrumbSchema = (items: { title: string; href: string }[]) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: items.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.title,
-    item: absolute(item.href),
-  })),
-});
+export const breadcrumbSchema = (
+  locale: Locale,
+  items: { title: string; href: string }[],
+) => {
+  const { url } = getSite(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      item: absolute(item.href, url),
+    })),
+  };
+};
 
-export const websiteSchema = () => {
-  const site = getSite();
+export const websiteSchema = (locale: Locale) => {
+  const site = getSite(locale);
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
     description: site.description,
-    url: site.url,
+    url: localeHref(locale, "/"),
     inLanguage: site.lang,
   };
 };

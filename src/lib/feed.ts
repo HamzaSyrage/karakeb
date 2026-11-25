@@ -1,7 +1,6 @@
 import { getEntries } from "@/lib/content";
+import type { Locale } from "@/lib/locale";
 import { getSite } from "@/lib/site";
-
-export const dynamic = "force-static";
 
 const escape = (value: string) =>
   value
@@ -10,9 +9,9 @@ const escape = (value: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-export function GET() {
-  const site = getSite();
-  const items = getEntries()
+export const buildFeed = (locale: Locale) => {
+  const site = getSite(locale);
+  const items = getEntries(locale)
     .map((entry) => entry.page)
     .filter((page) => page.date && page.file)
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
@@ -27,18 +26,14 @@ export function GET() {
     )
     .join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xml:lang="${site.lang}">
   <channel>
     <title>${escape(site.name)}</title>
-    <link>${site.url}</link>
+    <link>${site.url}/${locale}</link>
     <description>${escape(site.description)}</description>
     <language>${site.lang}</language>
 ${items}
   </channel>
 </rss>`;
-
-  return new Response(xml, {
-    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
-  });
-}
+};

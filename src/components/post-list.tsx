@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Doc } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import type { Locale } from "@/lib/locale";
 import { getSite } from "@/lib/site";
 
-export function PostList({ pages }: { pages: Doc[] }) {
-  const { lang, labels } = getSite();
+export function PostList({ pages, locale }: { pages: Doc[]; locale: Locale }) {
+  const { lang, labels } = getSite(locale);
 
   return (
     <ul className="post-list">

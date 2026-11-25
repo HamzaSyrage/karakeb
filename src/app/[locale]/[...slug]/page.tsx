@@ -5,32 +5,30 @@ import { JsonLd } from "@/components/json-ld";
 import { PageList } from "@/components/page-list";
 import { PostList } from "@/components/post-list";
 import { Toc } from "@/components/toc";
-import {
-  editUrl,
-  findEntry,
-  getEntries,
-  getNeighbours,
-  getTrail,
-} from "@/lib/content";
+import { editUrl, findEntry, getEntries, getNeighbours, getTrail } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import { isLocale } from "@/lib/locale";
 import { renderMarkdown } from "@/lib/mdx";
 import { articleSchema, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { getSite } from "@/lib/site";
 import { extractHeadings } from "@/lib/toc";
 
-type Props = { params: Promise<{ slug: string[] }> };
+type Props = { params: Promise<{ locale: string; slug: string[] }> };
 
 export const dynamicParams = false;
 
-export const generateStaticParams = () =>
-  getEntries().map((entry) => ({ slug: entry.page.slug }));
+export const generateStaticParams = ({ params }: { params: { locale: string } }) => {
+  if (!isLocale(params.locale)) return [];
+  return getEntries(params.locale).map((entry) => ({ slug: entry.page.slug }));
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const entry = findEntry(slug);
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  const entry = findEntry(locale, slug);
   if (!entry) return {};
   const { page } = entry;
-  return pageMeta({
+  return pageMeta(locale, {
     title: page.title,
     description: page.description,
     path: page.href,
@@ -38,21 +36,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     published: page.date,
     modified: page.updated,
     tags: page.tags,
-    image: `/og/${page.slug.join("/")}`,
+    image: `/og/${locale}/${page.slug.join("/")}`,
   });
 }
 
 export default async function ContentPage({ params }: Props) {
-  const { slug } = await params;
-  const entry = findEntry(slug);
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const entry = findEntry(locale, slug);
   if (!entry) notFound();
 
   const { page, items } = entry;
-  const { labels, lang } = getSite();
-  const content = page.body ? await renderMarkdown(page.body, page.format) : null;
-  const { previous, next } = getNeighbours(page.slug);
-  const edit = editUrl(page.file);
-  const trail = getTrail(page.slug);
+  const { labels, lang } = getSite(locale);
+  const content = page.body ? await renderMarkdown(page.body, page.format, locale) : null;
+  const { previous, next } = getNeighbours(locale, page.slug);
+  const edit = editUrl(locale, page.file);
+  const trail = getTrail(locale, page.slug);
   const children = items?.map((item) => item.page) ?? [];
   const dated = children.some((child) => child.date);
 
@@ -60,7 +59,7 @@ export default async function ContentPage({ params }: Props) {
     <div className="doc">
       <JsonLd
         data={[
-          articleSchema({
+          articleSchema(locale, {
             title: page.title,
             description: page.description,
             href: page.href,
@@ -69,7 +68,7 @@ export default async function ContentPage({ params }: Props) {
             author: page.author,
             type: page.date ? "Article" : "TechArticle",
           }),
-          ...(trail.length ? [breadcrumbSchema([...trail, page])] : []),
+          ...(trail.length ? [breadcrumbSchema(locale, [...trail, page])] : []),
         ]}
       />
       <article className="doc-article">
@@ -99,7 +98,7 @@ export default async function ContentPage({ params }: Props) {
         {children.length > 0 && (
           <section className="block">
             {content && <h2>{labels.inThisSection}</h2>}
-            {dated ? <PostList pages={children} /> : <PageList pages={children} />}
+            {dated ? <PostList pages={children} locale={locale} /> : <PageList pages={children} />}
           </section>
         )}
         {page.file && (

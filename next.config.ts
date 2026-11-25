@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  outputFileTracingIncludes: {
+    "/og/[locale]/[...path]": ["./src/assets/*.ttf"],
+  },
   async headers() {
     return [
       {

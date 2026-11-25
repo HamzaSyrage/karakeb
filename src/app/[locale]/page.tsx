@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PostList } from "@/components/post-list";
+import { notFound } from "next/navigation";
 import { PageList } from "@/components/page-list";
+import { PostList } from "@/components/post-list";
 import { getLatest, getTree } from "@/lib/content";
-import { getHome, getSite } from "@/lib/site";
+import { isLocale, localeHref } from "@/lib/locale";
 import { pageMeta } from "@/lib/seo";
+import { getHome, getSite } from "@/lib/site";
 
-export const generateMetadata = (): Metadata => {
-  const site = getSite();
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const site = getSite(locale);
   return {
-    ...pageMeta({ path: "/", description: site.description }),
+    ...pageMeta(locale, {
+      path: `/${locale}`,
+      description: site.description,
+      image: `/og/${locale}/index`,
+    }),
     title: { absolute: `${site.name} | ${site.tagline}` },
   };
-};
+}
 
-export default function HomePage() {
-  const home = getHome();
-  const sections = getTree()
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+
+  const home = getHome(locale);
+  const sections = getTree(locale)
     .filter((entry) => entry.items?.length)
     .map((entry) => entry.page);
-  const latest = getLatest(home.articlesCount);
+  const latest = getLatest(locale, home.articlesCount);
 
   return (
     <div className="container">
@@ -36,7 +49,7 @@ export default function HomePage() {
           {home.actions.map((action) => (
             <Link
               key={action.href}
-              href={action.href}
+              href={localeHref(locale, action.href)}
               className={action.primary ? "button primary" : "button"}
             >
               {action.label}
@@ -55,7 +68,7 @@ export default function HomePage() {
       {latest.length > 0 && (
         <section className="block">
           <h2>{home.articlesHeading}</h2>
-          <PostList pages={latest} />
+          <PostList pages={latest} locale={locale} />
         </section>
       )}
     </div>

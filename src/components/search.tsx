@@ -4,6 +4,7 @@ import { Search as SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Locale } from "@/lib/locale";
 
 interface Item {
   title: string;
@@ -12,9 +13,11 @@ interface Item {
   description: string;
   headings: string;
   text: string;
+  lang: string;
 }
 
 interface Props {
+  locale: Locale;
   label: string;
   placeholder: string;
   empty: string;
@@ -33,7 +36,7 @@ const score = (item: Item, terms: string[]) => {
   return total;
 };
 
-export function Search({ label, placeholder, empty }: Props) {
+export function Search({ locale, label, placeholder, empty }: Props) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [items, setItems] = useState<Item[] | null>(null);
@@ -71,12 +74,13 @@ export function Search({ label, placeholder, empty }: Props) {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length || !items) return [];
     return items
+      .filter((item) => item.lang === locale)
       .map((item) => ({ item, value: score(item, terms) }))
       .filter((result) => result.value > 0)
       .sort((a, b) => b.value - a.value)
       .slice(0, 8)
       .map((result) => result.item);
-  }, [items, query]);
+  }, [items, locale, query]);
 
   return (
     <>
@@ -93,6 +97,7 @@ export function Search({ label, placeholder, empty }: Props) {
       >
         <input
           type="search"
+          dir="auto"
           value={query}
           placeholder={placeholder}
           aria-label={label}

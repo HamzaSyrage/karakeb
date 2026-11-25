@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
+import { type Locale, localeHref } from "@/lib/locale";
 import { getSite } from "@/lib/site";
 
 const root = path.join(process.cwd(), "content");
@@ -70,6 +71,8 @@ const isContent = (name: string) => /\.mdx?$/.test(name);
 const isHidden = (name: string) => name.startsWith("_") || name.startsWith(".");
 const isIndex = (name: string) => /^index\.mdx?$/.test(name);
 
+const folder = (locale: Locale) => path.join(root, locale);
+
 const readSource = (absolute: string, fallbackTitle: string): Source => {
   const file = path.relative(root, absolute).split(path.sep).join("/");
   let parsed: matter.GrayMatterFile<string>;
@@ -102,9 +105,14 @@ const readTags = (value: unknown) => {
   return [];
 };
 
-const toDoc = (source: Source, slug: string[], fileDate?: string): Doc => ({
+const toDoc = (
+  locale: Locale,
+  source: Source,
+  slug: string[],
+  fileDate?: string,
+): Doc => ({
   slug,
-  href: `/${slug.join("/")}`,
+  href: localeHref(locale, `/${slug.join("/")}`),
   title: source.title,
   description: text(source.data.description) ?? "",
   date: day(source.data.date) ?? fileDate,
@@ -130,49 +138,53 @@ const sortEntries = (entries: Entry[]) =>
       )
     : entries.sort(compare);
 
-const readDoc = (absolute: string, parent: string[], fileName: string): Entry | null => {
+const readDoc = (
+  locale: Locale,
+  absolute: string,
+  parent: string[],
+  fileName: string,
+): Entry | null => {
   const { slug, order, date } = parseName(fileName);
   const source = readSource(absolute, titleize(slug));
   if (isDraft(source)) return null;
   return {
-    page: toDoc(source, [...parent, slug], date),
+    page: toDoc(locale, source, [...parent, slug], date),
     order: typeof source.data.order === "number" ? source.data.order : order,
   };
 };
 
-const readSection = (absolute: string, parent: string[], folder: string): Entry => {
-  const { slug: name, order } = parseName(folder);
-  const slug = [...parent, name];
-  const indexName = fs.readdirSync(absolute).find(isIndex);
-  const index = indexName ? readSource(path.join(absolute, indexName), titleize(name)) : undefined;
-  const page: Doc = index
-    ? toDoc(index, slug)
-    : {
-        slug,
-        href: `/${slug.join("/")}`,
-        title: titleize(name),
-        description: "",
-        tags: [],
-        minutes: 1,
-        format: "md",
-        body: "",
-      };
-  return {
-    page,
-    order: typeof index?.data.order === "number" ? index.data.order : order,
-    items: walk(absolute, slug),
-  };
-};
-
-const walk = (dir: string, slug: string[]): Entry[] => {
+const walk = (locale: Locale, dir: string, slug: string[]): Entry[] => {
+  if (!fs.existsSync(dir)) return [];
   const entries: Entry[] = [];
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
     if (isHidden(item.name)) continue;
     const absolute = path.join(dir, item.name);
     if (item.isDirectory()) {
-      entries.push(readSection(absolute, slug, item.name));
+      const { slug: name, order } = parseName(item.name);
+      const childSlug = [...slug, name];
+      const indexName = fs.readdirSync(absolute).find(isIndex);
+      const index = indexName
+        ? readSource(path.join(absolute, indexName), titleize(name))
+        : undefined;
+      const page: Doc = index
+        ? toDoc(locale, index, childSlug)
+        : {
+            slug: childSlug,
+            href: localeHref(locale, `/${childSlug.join("/")}`),
+            title: titleize(name),
+            description: "",
+            tags: [],
+            minutes: 1,
+            format: "md",
+            body: "",
+          };
+      entries.push({
+        page,
+        order: typeof index?.data.order === "number" ? index.data.order : order,
+        items: walk(locale, absolute, childSlug),
+      });
     } else if (isContent(item.name) && !isIndex(item.name)) {
-      const entry = readDoc(absolute, slug, item.name);
+      const entry = readDoc(locale, absolute, slug, item.name);
       if (entry) entries.push(entry);
     }
   }
@@ -182,20 +194,20 @@ const walk = (dir: string, slug: string[]): Entry[] => {
 export const flatten = (entries: Entry[]): Entry[] =>
   entries.flatMap((entry) => [entry, ...flatten(entry.items ?? [])]);
 
-export const getTree = cache(() => walk(root, []));
-export const getEntries = cache(() => flatten(getTree()));
+export const getTree = cache((locale: Locale) => walk(locale, folder(locale), []));
+export const getEntries = cache((locale: Locale) => flatten(getTree(locale)));
 
-export const findEntry = (slug: string[]) => {
-  const href = `/${slug.join("/")}`;
-  return getEntries().find((entry) => entry.page.href === href);
+export const findEntry = (locale: Locale, slug: string[]) => {
+  const href = localeHref(locale, `/${slug.join("/")}`);
+  return getEntries(locale).find((entry) => entry.page.href === href);
 };
 
-export const getSection = (slug: string[]) =>
-  getTree().find((entry) => entry.page.slug[0] === slug[0]);
+export const getSection = (locale: Locale, slug: string[]) =>
+  getTree(locale).find((entry) => entry.page.slug[0] === slug[0]);
 
-export const getNeighbours = (slug: string[]) => {
-  const entry = findEntry(slug);
-  const section = getSection(slug);
+export const getNeighbours = (locale: Locale, slug: string[]) => {
+  const entry = findEntry(locale, slug);
+  const section = getSection(locale, slug);
   if (!entry || entry.page.date || !section?.items) return {};
   const order = flatten([section])
     .filter((item) => item.page.file && !item.page.date)
@@ -205,14 +217,14 @@ export const getNeighbours = (slug: string[]) => {
   return { previous: order[index - 1], next: order[index + 1] };
 };
 
-export const getTrail = (slug: string[]): Link[] =>
+export const getTrail = (locale: Locale, slug: string[]): Link[] =>
   slug.slice(0, -1).flatMap((_, i) => {
-    const entry = findEntry(slug.slice(0, i + 1));
+    const entry = findEntry(locale, slug.slice(0, i + 1));
     return entry ? [{ title: entry.page.title, href: entry.page.href }] : [];
   });
 
-export const getLatest = (count: number) =>
-  getEntries()
+export const getLatest = (locale: Locale, count: number) =>
+  getEntries(locale)
     .map((entry) => entry.page)
     .filter((page) => page.date && page.file)
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
@@ -225,8 +237,8 @@ export const toNav = (entries: Entry[]): NavItem[] =>
     items: entry.items ? toNav(entry.items) : undefined,
   }));
 
-export const editUrl = (file?: string) => {
-  const { repo } = getSite();
+export const editUrl = (locale: Locale, file?: string) => {
+  const { repo } = getSite(locale);
   if (!file || !repo) return undefined;
   return `${repo.url}/edit/${repo.branch}/content/${file}`;
 };

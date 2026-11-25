@@ -1138,3 +1138,125 @@ kbd {
     margin-top: 3rem;
   }
 }
+
+/* Language switch */
+.locale-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 2.1rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.locale-switch:hover {
+  background: var(--soft);
+  color: var(--fg);
+}
+
+/* Image gallery used in MDX pages */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li {
+  margin: 0;
+}
+
+.gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.gallery a {
+  display: block;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.2s ease;
+}
+
+.gallery a:hover img {
+  transform: scale(1.03);
+}
+
+.gallery figcaption {
+  padding: 0.4rem 0.65rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Arabic typography */
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--sans);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .toc p,
+html[lang="ar"] .sidebar-nav [data-depth="0"] > li > a,
+html[lang="ar"] [data-callout]::before {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Code and command text always read left to right */
+.command,
+kbd,
+.code,
+.code pre,
+.code figcaption {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.code pre {
+  text-align: left;
+}
+
+.prose :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Keep heading anchors on the correct side in RTL */
+html[dir="rtl"] .prose h2 a:hover::before,
+html[dir="rtl"] .prose h3 a:hover::before {
+  translate: calc(100% + 4px);
+}
+
+html[dir="rtl"] .logo::before {
+  content: "";
+}
+
+html[dir="rtl"] .logo::after {
+  content: " <";
+  color: var(--accent);
+  font-family: var(--mono);
+}
